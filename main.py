@@ -1,5 +1,4 @@
 
-import os
 import json
 import httpx
 from mcp.server.fastmcp import FastMCP
@@ -51,25 +50,4 @@ def get_price_history(
     interval: str = "1day",
     outputsize: int = 30
 ) -> str:
-    """Get historical market prices for technical analysis."""
-    allowed = [
-        "1min", "5min", "15min", "30min",
-        "1h", "4h", "1day", "1week", "1month"
-    ]
-
-    if interval not in allowed:
-        return json.dumps({"error": "Unsupported interval."})
-
-    outputsize = max(1, min(outputsize, 5000))
-
-    return get_market_data(
-        "time_series",
-        {
-            "symbol": symbol,
-            "interval": interval,
-            "outputsize": outputsize
-        }
-    )
-
-
-app = mcp.streamable_http_app()
+    """Get historical market prices for technical analy
